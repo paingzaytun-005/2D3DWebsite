@@ -11,6 +11,7 @@ backend/
   config/
     banners.json
   data/
+  Dockerfile
 flutter_app/
   pubspec.yaml
   lib/
@@ -23,6 +24,7 @@ flutter_app/
       home_screen.dart
     services/
       api_service.dart
+docker-compose.yml
 ```
 
 ## Backend (Flask + BeautifulSoup)
@@ -50,6 +52,16 @@ python app.py
 
 Adjust the formula as your official rules require.
 
+## Docker (Backend Only)
+
+If you want a consistent backend environment without local Python setup:
+
+```bash
+docker compose up --build
+```
+
+The API will be available at `http://localhost:8000`, with `backend/config` and `backend/data` mounted for live updates.
+
 ## Flutter App
 
 ### Setup
@@ -66,6 +78,32 @@ flutter run
 - History tab displays past snapshots.
 - Auto-refreshes results every 1 second.
 - Dynamic ad banners (top/bottom) are loaded from the backend.
+
+## Emulator/Device Notes
+
+### Android (recommended)
+
+```bash
+flutter emulators
+flutter emulators --launch <emulator_id>
+flutter devices
+flutter run
+```
+
+- If using a physical device, enable **Developer Options** and **USB debugging**.
+- Keep the backend running at `http://10.0.2.2:8000` for Android emulators. Update `baseUrl` in `flutter_app/lib/main.dart` if needed.
+
+### iOS
+
+> Requires macOS + Xcode
+
+```bash
+open -a Simulator
+flutter devices
+flutter run
+```
+
+- Use `http://localhost:8000` for iOS simulator access to the backend.
 
 ## Custom Ads (Dynamic Banner Config)
 
