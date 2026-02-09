@@ -1,0 +1,14 @@
+{
+  "banners": [
+    {
+      "placement": "top",
+      "imageUrl": "https://example.com/assets/top-banner.png",
+      "redirectUrl": "https://partner.example.com"
+    },
+    {
+      "placement": "bottom",
+      "imageUrl": "https://example.com/assets/bottom-banner.png",
+      "redirectUrl": "https://partner.example.com"
+    }
+  ]
+}
